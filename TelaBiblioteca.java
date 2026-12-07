@@ -12,6 +12,8 @@ public class TelaBiblioteca extends JFrame {
     private JButton botaoEmprestar;
     private JButton botaoDevolver;
 
+    private Livro livro;
+
     public TelaBiblioteca() {
         setTitle("Sistema de Biblioteca");
         setSize(400, 300);
@@ -54,6 +56,56 @@ public class TelaBiblioteca extends JFrame {
         ((JPanel) getContentPane()).setBorder(
             BorderFactory.createEmptyBorder(15, 15, 15, 15)
         );
+
+        botaoCadastrar.addActionListener(e -> cadastrar());
+        botaoConsultar.addActionListener(e -> consultar());
+        botaoEmprestar.addActionListener(e -> emprestar());
+        botaoDevolver.addActionListener(e -> devolver());
+    }
+
+    private boolean temLivro() {
+        if (livro == null) {
+            JOptionPane.showMessageDialog(this, "Cadastre um livro primeiro");
+            return false;
+        }
+        return true;
+    }
+
+    private void cadastrar() {
+        try {
+            livro = new Livro(campoTitulo.getText(), campoAutor.getText());
+            textoSituacao.setText("Situação: " + livro.getSituacao());
+        } catch (IllegalArgumentException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage());
+        }
+    }
+
+    private void consultar() {
+        if (temLivro()) {
+            JOptionPane.showMessageDialog(this, "Título: " + livro.getTitulo() + "\nAutor: " + livro.getAutor() + "\nSituação: " + livro.getSituacao());
+        }
+    }
+
+    private void emprestar() {
+        try {
+            if (temLivro()) {
+                livro.emprestar();
+                textoSituacao.setText("Situação: " + livro.getSituacao());
+            }
+        } catch (IllegalStateException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage());
+        }
+    }
+
+    private void devolver() {
+        try {
+            if (temLivro()) {
+                livro.devolver();
+                textoSituacao.setText("Situação: " + livro.getSituacao());
+            }
+        } catch (IllegalStateException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage());
+        }
     }
 
     public static void main(String[] args) {
