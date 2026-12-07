@@ -107,11 +107,4 @@ public class TelaBiblioteca extends JFrame {
             JOptionPane.showMessageDialog(this, ex.getMessage());
         }
     }
-
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> {
-            TelaBiblioteca tela = new TelaBiblioteca();
-            tela.setVisible(true);
-        });
-    }
 }
