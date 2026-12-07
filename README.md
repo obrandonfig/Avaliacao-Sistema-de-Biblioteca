@@ -73,7 +73,4 @@ A ação, o resultado esperado, o resultado obtido e as capturas de cada um est�
 
 ## Declaração de uso de IA
 
-Na parte de testes, README e entrega, foi usada a ferramenta de inteligência artificial
-Claude Code (Anthropic) para ajudar a rodar os testes na janela do programa, tirar as
-capturas de tela e escrever o relatório de testes e este README. Os resultados dos
-testes foram conferidos pelo integrante responsável.
+Neste trabalho, foi usada a ferramenta de inteligência artificial Claude (Anthropic) em três frentes. Na organização do grupo, ela ajudou a separar as atividades e a verificar se todos os integrantes realizaram as suas partes conforme solicitado. Como suporte e aprendizado, ela ajudou os membros a entender o conteúdo e a resolver dúvidas durante o desenvolvimento. Na parte de testes, README e entrega, a ferramenta Claude Code ajudou a rodar os testes na janela do programa, tirar as capturas de tela e escrever o relatório de testes e este README. Os resultados foram conferidos pelo integrante responsável.
